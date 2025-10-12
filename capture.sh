@@ -5,6 +5,8 @@ do_capture=1
 # If so, and if the screensaver is running,
 # we don't capture.
 
+# Might be overridden below.
+
 if command -v xscreensaver-command &> /dev/null
 then
     status=`xscreensaver-command -time 2>&1`
@@ -22,6 +24,8 @@ else
     do_capture=1
 fi
 
+
+do_capture=1
 
 if [ $do_capture -eq 1 ]
 then
