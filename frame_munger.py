@@ -55,7 +55,7 @@ if fps > 0:
     length = (int(math.floor(frame_count / fps))) / 3600
     print(f'Video length: {length:.2f}')
 
-if args.video.startswith('YouTube') or args.video.startswith('Vimeo'):
+if args.video.startswith('YouTube') or args.video.startswith('Streams'):
     size = os.path.getsize(args.video)
     if size >= 1073741824:
         gb = size / 1073741824

@@ -6,6 +6,11 @@ MAX_CHANGED_PIXELS=103680
 NUM_CHECK='^[0-9]+$'
 minute=$1
 
+if nc -z yaffle.local 22 -w 30
+then
+  exit
+fi
+
 if ! [[ $minute =~ $NUM_CHECK ]]
 then
   minute=0
