@@ -21,32 +21,39 @@ custom_title = input('Enter alternative title if desired: ').strip()
 if custom_title != '':
     title = custom_title
 
-video_clip = VideoFileClip(args.video)
-frame_pos = random.uniform(0, video_clip.duration)
-hours = math.floor(frame_pos / 3600)
-minutes = math.floor((frame_pos - (hours * 3600)) / 60)
-seconds = frame_pos - (hours * 3600) - (minutes * 60)
-print(f'{hours}:{minutes:02d}:{seconds:05.2f}')
-frame = video_clip.get_frame(frame_pos)
-# Frame is RBG - needs to be RGB
-frame = frame[...,::-1].copy()
-temp_file = os.path.join(tempfile.gettempdir(), f'{title}.jpg')
-cv2.imwrite(temp_file, frame)
+happy = False
 
-if args.no_swap:
-    sort_criteria = random.choice(['C', 'L', 'H', 'B'])
-else:
-    sort_criteria = random.choice(['C', 'L', 'H', 'B', 'FT', 'FL', 'S', 'ROT'])
+while not happy:
+    video_clip = VideoFileClip(args.video)
+    frame_pos = random.uniform(0, video_clip.duration)
+    hours = math.floor(frame_pos / 3600)
+    minutes = math.floor((frame_pos - (hours * 3600)) / 60)
+    seconds = frame_pos - (hours * 3600) - (minutes * 60)
+    print(f'{hours}:{minutes:02d}:{seconds:05.2f}')
+    frame = video_clip.get_frame(frame_pos)
+    # Frame is RBG - needs to be RGB
+    frame = frame[...,::-1].copy()
+    temp_file = os.path.join(tempfile.gettempdir(), f'{title}.jpg')
+    cv2.imwrite(temp_file, frame)
 
-sort_mode = random.choice(['S', 'M'])
-direction = random.choice(['H', 'V'])
-reverse = random.choice(['T', 'F'])
+    if args.no_swap:
+        sort_criteria = random.choice(['C', 'L', 'H', 'B'])
+    else:
+        sort_criteria = random.choice(['C', 'L', 'H', 'B', 'FT', 'FL', 'S', 'ROT'])
 
-# Perform the sort
-sorter = PixelSorter.PixelSorter(temp_file, os.path.join(OUT_DIR, f'{title}.jpg'), sort_criteria, sort_mode, direction, reverse)
-sorter.pixel_sorter_middleware()
+    sort_mode = random.choice(['S', 'M'])
+    direction = random.choice(['H', 'V'])
+    reverse = random.choice(['T', 'F'])
 
-os.remove(temp_file)
+    # Perform the sort
+    sorter = PixelSorter.PixelSorter(temp_file, os.path.join(OUT_DIR, f'{title}.jpg'), sort_criteria, sort_mode, direction, reverse)
+    sorter.pixel_sorter_middleware()
+
+    os.remove(temp_file)
+
+    happy_answer = input('Are you happy? ')
+    if happy_answer.lower() == 'y':
+        happy = True
 
 vid = cv2.VideoCapture(args.video)
 fps = vid.get(cv2.CAP_PROP_FPS)
