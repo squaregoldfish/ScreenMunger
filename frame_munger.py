@@ -6,6 +6,7 @@ import tempfile
 import cv2
 import PixelSorter
 import math
+import subprocess
 
 
 OUT_DIR='./uploads/video'
@@ -46,11 +47,13 @@ while not happy:
     reverse = random.choice(['T', 'F'])
 
     # Perform the sort
-    sorter = PixelSorter.PixelSorter(temp_file, os.path.join(OUT_DIR, f'{title}.jpg'), sort_criteria, sort_mode, direction, reverse)
+    out_file = os.path.join(OUT_DIR, f'{title}.jpg')
+    sorter = PixelSorter.PixelSorter(temp_file, out_file, sort_criteria, sort_mode, direction, reverse)
     sorter.pixel_sorter_middleware()
 
     os.remove(temp_file)
 
+    subprocess.run(['kitten', 'icat', out_file])
     happy_answer = input('Are you happy? ')
     if happy_answer.lower() == 'y':
         happy = True
