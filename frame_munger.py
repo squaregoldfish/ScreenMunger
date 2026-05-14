@@ -71,7 +71,7 @@ if args.video.startswith('YouTube') or args.video.startswith('Streams'):
         gb = size / 1073741824
         print(f'{gb:.2f} Gb')
     else:
-        mb = size / 1048576
+        mb = size / 1024768
         print(f'{mb:.2f} Mb')
 
     delete_file = input('Delete source video file? ')
