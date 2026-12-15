@@ -6,10 +6,10 @@ MAX_CHANGED_PIXELS=103680
 NUM_CHECK='^[0-9]+$'
 minute=$1
 
-if nc -z yaffle.local 22 -w 30
-then
-  exit
-fi
+#if nc -z yaffle.local 22 -w 30
+#then
+#  exit
+#fi
 
 if ! [[ $minute =~ $NUM_CHECK ]]
 then
@@ -40,7 +40,7 @@ fi
 # Get the latest image for the specified minute
 # We won't cross the day threshold
 last_shot_dir="uploads/$(date '+%Y%m%d')"
-last_shot=$(find "${last_shot_dir}"/*"${minute}"00.png|sort|tail -1)
+last_shot=$(find "${last_shot_dir}" -name "*${minute}00.png" | sort | tail -1)
 
 # If there's an image
 if [ -n "$last_shot" ]
@@ -51,6 +51,7 @@ then
     # Make sure the image has changed enough to justify
     # a new process
     process=1
+    do_video=0
 
     if [ -n "$last_sorted" ]
     then
@@ -64,6 +65,7 @@ then
       if [ "$changed_pixels" -lt "$MAX_CHANGED_PIXELS" ]
       then
         process=0
+        do_video=1
       fi
     fi
 
@@ -74,8 +76,11 @@ then
 
       # Log the sorted file
       echo "$last_shot" > last_sorted.dat
-    else
-      vidfile=`ls -t uploads/video |tail -1`
+    fi
+
+    if [[ $do_video == 1 ]]
+    then
+      vidfile=$(ls uploads/video | shuf | tail -1)
       if [ -n "$vidfile" ]
       then
         pipenv run python postimage.py "uploads/video/$vidfile" "Random frame from a video sorted by random criteria, or stripes coloured by each frame of a video"
@@ -83,6 +88,14 @@ then
       fi
     fi
   fi
+else
+  vidfile=$(ls uploads/video | shuf | tail -1)
+  if [ -n "$vidfile" ]
+  then
+    pipenv run python postimage.py "uploads/video/$vidfile" "Random frame from a video sorted by random criteria, or stripes coloured by each frame of a video"
+    rm "uploads/video/$vidfile"
+  fi
 fi
 
 #Sequence of stripes showing the average pixel colour of a frame of a video every 0.1 seconds
+
