@@ -67,12 +67,12 @@ if fps > 0:
 
 if args.video.startswith('YouTube') or args.video.startswith('Streams'):
     size = os.path.getsize(args.video)
-    if size >= 1073741824:
-        gb = size / 1073741824
-        print(f'{gb:.2f} Gb')
-    else:
-        mb = size / 1024768
-        print(f'{mb:.2f} Mb')
+    #if size >= 1073741824:
+    #    gb = size / 1073741824
+    #    print(f'{gb:.2f} Gb')
+    #else:
+    mb = size / 1024768
+    print(f'{mb:.2f} Mb')
 
     delete_file = input('Delete source video file? ')
     if delete_file.lower() == 'y':
